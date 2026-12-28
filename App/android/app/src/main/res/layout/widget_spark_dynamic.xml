@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Spark"
+            android:textColor="#111827"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quick Capture"
+            android:textColor="#6B7280"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Row 1 -->
+    <LinearLayout
+        android:id="@+id/row_0"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/slot_0_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_0_0" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_0_0" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:text="+ Tasks" android:textColor="#3B82F6" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_0_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_0_1" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_0_1" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:text="+ Ideas" android:textColor="#8B5CF6" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_0_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_0_2" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_0_2" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:text="+ Curiosity" android:textColor="#10B981" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Row 2 -->
+    <LinearLayout
+        android:id="@+id/row_1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <FrameLayout android:id="@+id/slot_1_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_1_0" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_1_0" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_1_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_1_1" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_1_1" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_1_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_1_2" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_1_2" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Row 3 -->
+    <LinearLayout
+        android:id="@+id/row_2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <FrameLayout android:id="@+id/slot_2_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_2_0" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_2_0" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_2_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_2_1" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_2_1" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_2_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_2_2" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_2_2" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Row 4 -->
+    <LinearLayout
+        android:id="@+id/row_3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <FrameLayout android:id="@+id/slot_3_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_3_0" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_3_0" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_3_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_3_1" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_3_1" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot_3_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="3dp" android:layout_weight="1">
+            <ImageView android:id="@+id/bg_3_2" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:src="@drawable/widget_btn_pill" />
+            <TextView android:id="@+id/btn_3_2" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:textSize="12sp" android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>
