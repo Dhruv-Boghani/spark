@@ -7,10 +7,11 @@ import {
 import { ManageTabsModal, TabBar } from './src/components/organisms';
 import { CategorySectionScreen } from './src/screens/CategorySectionScreen';
 import { EntriesProvider, useEntries } from './src/state/EntriesContext';
-import { colors } from './src/theme/tokens';
+import { ThemeProvider, useTheme } from './src/state/ThemeContext';
 
 function AppShell() {
   const insets = useSafeAreaInsets();
+  const { colors, resolvedTheme } = useTheme();
   const { tabs, activeTabs, addTab, updateTab, setTabsOrder, deleteTab } =
     useEntries();
   const [activeTabId, setActiveTabId] = useState<string>(
@@ -22,7 +23,14 @@ function AppShell() {
     activeTabs.find(tab => tab.id === activeTabId) ?? activeTabs[0];
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: colors.background, paddingTop: insets.top },
+      ]}>
+      <StatusBar
+        barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
+      />
       <View style={styles.screenWrap}>
         {currentTab ? (
           <CategorySectionScreen
@@ -83,15 +91,16 @@ function AppShell() {
 }
 
 /**
- * Root application component wrapping state and safe-area layout.
+ * Root application component wrapping theme, state, and safe-area layout.
  */
 function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="dark-content" />
-      <EntriesProvider>
-        <AppShell />
-      </EntriesProvider>
+      <ThemeProvider>
+        <EntriesProvider>
+          <AppShell />
+        </EntriesProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
@@ -99,7 +108,6 @@ function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
   },
   screenWrap: {
     flex: 1,

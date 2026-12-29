@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, radii } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii } from '../../theme/tokens';
 
 export interface ColorDotProps {
   color: string;
@@ -22,6 +23,8 @@ export function ColorDot({
   onPress,
   accessibilityLabel,
 }: ColorDotProps) {
+  const { colors } = useTheme();
+
   const dotStyle = {
     width: size,
     height: size,
@@ -43,7 +46,7 @@ export function ColorDot({
       accessibilityLabel={accessibilityLabel}
       style={[
         styles.ring,
-        selected && styles.selectedRing,
+        selected && { borderColor: colors.textPrimary },
         disabled && styles.disabledRing,
       ]}>
       <View style={dotStyle} />
@@ -57,9 +60,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.full,
     borderWidth: 2,
     borderColor: 'transparent',
-  },
-  selectedRing: {
-    borderColor: colors.textPrimary,
   },
   disabledRing: {
     opacity: 0.22,

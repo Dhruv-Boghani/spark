@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import { colors, radii, spacing } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii, spacing } from '../../theme/tokens';
 import { AppText, AppTextColor } from './AppText';
 
 export type AppButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -20,7 +21,7 @@ const textColorMap: Record<AppButtonVariant, AppTextColor> = {
 };
 
 /**
- * Pressable button atom with semantic variants.
+ * Pressable button atom with semantic theme variants.
  */
 export function AppButton({
   label,
@@ -28,6 +29,21 @@ export function AppButton({
   variant = 'primary',
   disabled = false,
 }: AppButtonProps) {
+  const { colors } = useTheme();
+
+  const bgStyle =
+    variant === 'primary'
+      ? { backgroundColor: colors.primary }
+      : variant === 'secondary'
+        ? {
+            backgroundColor: colors.surfaceAlt,
+            borderWidth: 1,
+            borderColor: colors.border,
+          }
+        : variant === 'danger'
+          ? { backgroundColor: colors.danger }
+          : styles.ghostBg;
+
   return (
     <Pressable
       onPress={onPress}
@@ -36,7 +52,7 @@ export function AppButton({
       accessibilityLabel={label}
       style={({ pressed }) => [
         styles.base,
-        variantStyles[variant],
+        bgStyle,
         pressed && !disabled && styles.pressed,
         disabled && styles.disabled,
       ]}>
@@ -55,27 +71,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  ghostBg: {
+    backgroundColor: 'transparent',
+  },
   pressed: {
     opacity: 0.8,
   },
   disabled: {
     opacity: 0.45,
-  },
-});
-
-const variantStyles = StyleSheet.create({
-  primary: {
-    backgroundColor: colors.primary,
-  },
-  secondary: {
-    backgroundColor: colors.surfaceAlt,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  ghost: {
-    backgroundColor: 'transparent',
-  },
-  danger: {
-    backgroundColor: colors.danger,
   },
 });

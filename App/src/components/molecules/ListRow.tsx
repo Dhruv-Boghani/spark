@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { colors, radii, spacing } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii, spacing } from '../../theme/tokens';
 import { AppText, Checkbox, IconButton } from '../atoms';
 
 export interface ListRowProps {
@@ -21,8 +22,14 @@ export function ListRow({
   onToggle,
   onDelete,
 }: ListRowProps) {
+  const { colors } = useTheme();
+
   return (
-    <View style={styles.row}>
+    <View
+      style={[
+        styles.row,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+      ]}>
       {showCheckbox && onToggle ? (
         <Checkbox
           checked={completed}
@@ -52,9 +59,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radii.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,

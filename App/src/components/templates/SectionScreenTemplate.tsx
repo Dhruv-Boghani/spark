@@ -1,6 +1,7 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
-import { colors, spacing } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { spacing } from '../../theme/tokens';
 
 export interface SectionScreenTemplateProps {
   header: React.ReactNode;
@@ -16,9 +17,11 @@ export function SectionScreenTemplate({
   inputBar,
   content,
 }: SectionScreenTemplateProps) {
+  const { colors } = useTheme();
+
   return (
     <KeyboardAvoidingView
-      style={styles.flex}
+      style={[styles.flex, { backgroundColor: colors.background }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.container}>
         <View style={styles.headerSlot}>{header}</View>
@@ -32,7 +35,6 @@ export function SectionScreenTemplate({
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
-    backgroundColor: colors.background,
   },
   container: {
     flex: 1,

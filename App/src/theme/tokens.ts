@@ -2,7 +2,25 @@
  * Central design tokens for colors, spacing, border radii, and typography.
  */
 
-export const colors = {
+export interface ThemeColors {
+  background: string;
+  surface: string;
+  surfaceAlt: string;
+  textPrimary: string;
+  textSecondary: string;
+  textMuted: string;
+  textInverse: string;
+  border: string;
+  divider: string;
+  primary: string;
+  primarySoft: string;
+  danger: string;
+  dangerSoft: string;
+  success: string;
+  successSoft: string;
+}
+
+export const lightColors: ThemeColors = {
   background: '#F8F9FB',
   surface: '#FFFFFF',
   surfaceAlt: '#F1F3F7',
@@ -18,7 +36,27 @@ export const colors = {
   dangerSoft: '#FEF2F2',
   success: '#16A34A',
   successSoft: '#F0FDF4',
-} as const;
+};
+
+export const darkColors: ThemeColors = {
+  background: '#0F172A',
+  surface: '#1E293B',
+  surfaceAlt: '#283548',
+  textPrimary: '#F8FAFC',
+  textSecondary: '#CBD5E1',
+  textMuted: '#64748B',
+  textInverse: '#FFFFFF',
+  border: '#334155',
+  divider: '#283548',
+  primary: '#3B82F6',
+  primarySoft: '#1E3A5F',
+  danger: '#EF4444',
+  dangerSoft: '#451A1A',
+  success: '#10B981',
+  successSoft: '#133A2E',
+};
+
+export const colors = lightColors;
 
 export const spacing = {
   xs: 4,
@@ -85,4 +123,3 @@ export const tabColorPalette: TabColorOption[] = [
   { id: 'cyan', name: 'Cyan', hex: '#06B6D4', softHex: '#ECFEFF' },
   { id: 'indigo', name: 'Indigo', hex: '#6366F1', softHex: '#EEF2FF' },
 ];
-

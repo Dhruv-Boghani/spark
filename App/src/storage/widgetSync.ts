@@ -4,6 +4,7 @@ import { Entry, TabConfig } from '../types/entry';
 interface WidgetSyncNativeModule {
   consumePendingEntries: () => Promise<string>;
   syncTabs?: (tabsJson: string) => void;
+  syncTheme?: (themeMode: string) => void;
 }
 
 const widgetSyncModule = NativeModules.WidgetSync as
@@ -55,6 +56,23 @@ export function syncTabsToWidget(tabs: TabConfig[]): void {
       color: tab.color,
     }));
     widgetSyncModule.syncTabs(JSON.stringify(payload));
+  } catch {
+    // Ignore sync errors silently.
+  }
+}
+
+/**
+ * Syncs theme preference ('system' | 'light' | 'dark') to the Android home screen widget.
+ */
+export function syncThemeToWidget(
+  themeMode: 'system' | 'light' | 'dark',
+): void {
+  if (Platform.OS !== 'android' || !widgetSyncModule?.syncTheme) {
+    return;
+  }
+
+  try {
+    widgetSyncModule.syncTheme(themeMode);
   } catch {
     // Ignore sync errors silently.
   }

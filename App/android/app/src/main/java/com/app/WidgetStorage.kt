@@ -1,6 +1,7 @@
 package com.app
 
 import android.content.Context
+import android.content.res.Configuration
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -15,12 +16,24 @@ object WidgetStorage {
     private const val PREFS_NAME = "spark_widget_prefs"
     private const val KEY_PENDING_ENTRIES = "pending_entries"
     private const val KEY_TABS_CONFIG = "tabs_config"
+    private const val KEY_THEME_MODE = "theme_mode"
 
     private val DEFAULT_TABS = listOf(
-        WidgetTab("task", "Tasks", "#2563EB"),
-        WidgetTab("idea", "Ideas", "#9333EA"),
-        WidgetTab("curiosity", "Curiosity", "#16A34A"),
+        WidgetTab("task", "Tasks", "#3B82F6"),
+        WidgetTab("idea", "Ideas", "#8B5CF6"),
+        WidgetTab("curiosity", "Curiosity", "#10B981"),
     )
+
+    fun saveThemePreference(context: Context, themeMode: String) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_THEME_MODE, themeMode).apply()
+    }
+
+    fun isDarkTheme(context: Context): Boolean {
+        val nightFlags =
+            context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return nightFlags == Configuration.UI_MODE_NIGHT_YES
+    }
 
     fun saveTabsConfig(context: Context, tabsJson: String) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -37,7 +50,7 @@ object WidgetStorage {
                 val obj = array.getJSONObject(i)
                 val id = obj.optString("id", "")
                 val label = obj.optString("label", "")
-                val color = obj.optString("color", "#2563EB")
+                val color = obj.optString("color", "#3B82F6")
                 if (id.isNotEmpty() && label.isNotEmpty()) {
                     result.add(WidgetTab(id, label, color))
                 }

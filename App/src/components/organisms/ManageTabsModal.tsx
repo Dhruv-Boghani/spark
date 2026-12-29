@@ -3,11 +3,13 @@ import {
   Animated,
   Modal,
   PanResponder,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
-import { colors, spacing, tabColorPalette } from '../../theme/tokens';
+import { ThemePreference, useTheme } from '../../state/ThemeContext';
+import { radii, spacing, tabColorPalette } from '../../theme/tokens';
 import { TabConfig } from '../../types/entry';
 import { AppButton, AppText, Divider } from '../atoms';
 import { QuickAddBar, TabConfigRow } from '../molecules';
@@ -46,6 +48,7 @@ export function ManageTabsModal({
   onCommitTabsOrder,
   onDeleteTab,
 }: ManageTabsModalProps) {
+  const { colors, preference, setPreference } = useTheme();
   const [openColorTabId, setOpenColorTabId] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [localTabs, setLocalTabs] = useState<TabConfig[]>(tabs);
@@ -164,6 +167,7 @@ export function ManageTabsModal({
         style={[
           styles.container,
           {
+            backgroundColor: colors.background,
             paddingTop: topInset + spacing.xl,
             paddingBottom: Math.max(bottomInset, spacing.lg),
           },
@@ -176,6 +180,52 @@ export function ManageTabsModal({
             </AppText>
           </View>
           <AppButton label="Done" variant="ghost" onPress={handleClose} />
+        </View>
+
+        <View
+          style={[
+            styles.themeRow,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}>
+          <AppText variant="label" color="secondary">
+            Theme
+          </AppText>
+          <View style={styles.themePills}>
+            {(['system', 'light', 'dark'] as ThemePreference[]).map(mode => {
+              const selected = preference === mode;
+              const label =
+                mode === 'system'
+                  ? 'System'
+                  : mode === 'light'
+                    ? 'Light'
+                    : 'Dark';
+              return (
+                <Pressable
+                  key={mode}
+                  onPress={() => setPreference(mode)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  style={[
+                    styles.themePill,
+                    selected
+                      ? {
+                          backgroundColor: colors.primarySoft,
+                          borderColor: colors.primary,
+                        }
+                      : {
+                          backgroundColor: colors.surfaceAlt,
+                          borderColor: colors.border,
+                        },
+                  ]}>
+                  <AppText
+                    variant="caption"
+                    color={selected ? 'accent' : 'secondary'}>
+                    {label}
+                  </AppText>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
 
         <Divider />
@@ -271,9 +321,28 @@ export function ManageTabsModal({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
     paddingHorizontal: spacing.lg,
     gap: spacing.md,
+  },
+  themeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    gap: spacing.sm,
+  },
+  themePills: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+  },
+  themePill: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.full,
+    borderWidth: 1,
   },
   headerRow: {
     flexDirection: 'row',

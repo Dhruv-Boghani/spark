@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { colors, radii, spacing } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii, spacing } from '../../theme/tokens';
 import { EntryCategory, TabConfig } from '../../types/entry';
 import { AppText } from '../atoms';
 
@@ -20,6 +21,7 @@ export function TabBar({
   onSelect,
   bottomInset = 0,
 }: TabBarProps) {
+  const { colors } = useTheme();
   const isScrollable = tabs.length > 3;
 
   const tabItems = tabs.map(tab => {
@@ -51,6 +53,8 @@ export function TabBar({
       style={[
         styles.container,
         {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
           paddingBottom:
             bottomInset > 0 ? bottomInset + spacing.sm : spacing.lg,
         },
@@ -71,9 +75,7 @@ export function TabBar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: colors.border,
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,
   },

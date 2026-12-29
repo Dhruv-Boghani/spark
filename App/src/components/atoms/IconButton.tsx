@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import { colors, radii, spacing } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii, spacing } from '../../theme/tokens';
 import { AppText, AppTextColor } from './AppText';
 
 export interface IconButtonProps {
@@ -26,6 +27,8 @@ export function IconButton({
   variant = 'default',
   size = 'md',
 }: IconButtonProps) {
+  const { colors } = useTheme();
+
   return (
     <Pressable
       onPress={onPress}
@@ -34,7 +37,7 @@ export function IconButton({
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.button,
-        variant === 'danger' && styles.dangerBg,
+        variant === 'danger' && { backgroundColor: colors.dangerSoft },
         pressed && styles.pressed,
       ]}>
       <AppText
@@ -53,9 +56,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  dangerBg: {
-    backgroundColor: colors.dangerSoft,
   },
   pressed: {
     opacity: 0.7,

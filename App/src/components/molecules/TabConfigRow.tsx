@@ -1,6 +1,7 @@
 import React, { memo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, radii, spacing, tabColorPalette } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii, spacing, tabColorPalette } from '../../theme/tokens';
 import {
   AppButton,
   AppInput,
@@ -52,6 +53,7 @@ export const TabConfigRow = memo(({
   onToggleCheckbox,
   onDelete,
 }: TabConfigRowProps) => {
+  const { colors } = useTheme();
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(label);
 
@@ -74,6 +76,7 @@ export const TabConfigRow = memo(({
       delayLongPress={220}
       style={[
         styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.border },
         !isActive && styles.inactiveCard,
         isDragging && styles.draggingCard,
         isDragging && { borderColor: color },
@@ -108,7 +111,12 @@ export const TabConfigRow = memo(({
             accessibilityLabel={`Change color for ${label}`}
             style={[
               styles.colorBtn,
-              isColorPickerOpen && styles.colorBtnActive,
+              {
+                backgroundColor: colors.surfaceAlt,
+                borderColor: isColorPickerOpen
+                  ? colors.textPrimary
+                  : colors.border,
+              },
             ]}>
             <ColorDot
               color={color}
@@ -139,7 +147,11 @@ export const TabConfigRow = memo(({
       )}
 
       {isColorPickerOpen ? (
-        <View style={styles.paletteGrid}>
+        <View
+          style={[
+            styles.paletteGrid,
+            { backgroundColor: colors.surfaceAlt },
+          ]}>
           {tabColorPalette.map(option => {
             const isSelected = option.hex === color;
             const isTaken = !isSelected && usedColors.includes(option.hex);
@@ -181,7 +193,15 @@ export const TabConfigRow = memo(({
           }
           style={[
             styles.statusBtn,
-            isActive ? styles.statusActive : styles.statusInactive,
+            isActive
+              ? {
+                  backgroundColor: colors.primarySoft,
+                  borderColor: colors.primary,
+                }
+              : {
+                  backgroundColor: colors.surfaceAlt,
+                  borderColor: colors.border,
+                },
             toggleDisabled && styles.statusDisabled,
           ]}>
           <AppText
@@ -197,9 +217,7 @@ export const TabConfigRow = memo(({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radii.md,
     padding: spacing.md,
     gap: spacing.sm,
@@ -236,12 +254,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
     borderRadius: radii.sm,
-    backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
-    borderColor: colors.border,
-  },
-  colorBtnActive: {
-    borderColor: colors.textPrimary,
   },
   paletteGrid: {
     flexDirection: 'row',
@@ -249,7 +262,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.xs,
-    backgroundColor: colors.surfaceAlt,
     borderRadius: radii.sm,
   },
   bottomRow: {
@@ -268,14 +280,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radii.full,
     borderWidth: 1,
-  },
-  statusActive: {
-    backgroundColor: colors.primarySoft,
-    borderColor: colors.primary,
-  },
-  statusInactive: {
-    backgroundColor: colors.surfaceAlt,
-    borderColor: colors.border,
   },
   statusDisabled: {
     opacity: 0.5,

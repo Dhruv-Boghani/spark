@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TextProps } from 'react-native';
-import { colors, typography, TypographyVariant } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { typography, TypographyVariant } from '../../theme/tokens';
 
 export type AppTextColor =
   | 'primary'
@@ -17,17 +18,8 @@ export interface AppTextProps extends TextProps {
   children: React.ReactNode;
 }
 
-const colorMap: Record<AppTextColor, string> = {
-  primary: colors.textPrimary,
-  secondary: colors.textSecondary,
-  muted: colors.textMuted,
-  inverse: colors.textInverse,
-  accent: colors.primary,
-  danger: colors.danger,
-};
-
 /**
- * Base text atom using centralized typography and color tokens.
+ * Base text atom using centralized typography and dynamic theme colors.
  */
 export function AppText({
   variant = 'body',
@@ -37,6 +29,17 @@ export function AppText({
   children,
   ...rest
 }: AppTextProps) {
+  const { colors } = useTheme();
+
+  const colorMap: Record<AppTextColor, string> = {
+    primary: colors.textPrimary,
+    secondary: colors.textSecondary,
+    muted: colors.textMuted,
+    inverse: colors.textInverse,
+    accent: colors.primary,
+    danger: colors.danger,
+  };
+
   return (
     <Text
       style={[

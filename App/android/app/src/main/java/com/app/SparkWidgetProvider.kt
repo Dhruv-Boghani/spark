@@ -79,6 +79,7 @@ class SparkWidgetProvider : AppWidgetProvider() {
         val maxRowsByHeight = (usableHeight / 46).coerceIn(1, 4)
 
         val tabs = WidgetStorage.loadTabsConfig(context)
+        val isDark = WidgetStorage.isDarkTheme(context)
         val capacity = (cols * maxRowsByHeight).coerceAtLeast(1)
         val needsMore = tabs.size > capacity
 
@@ -93,6 +94,20 @@ class SparkWidgetProvider : AppWidgetProvider() {
 
         val rowsNeeded = ((visibleItems.size + cols - 1) / cols).coerceIn(1, 4)
         val views = RemoteViews(context.packageName, R.layout.widget_spark_dynamic)
+
+        views.setInt(
+            R.id.widget_bg_img,
+            "setColorFilter",
+            Color.parseColor(if (isDark) "#1E293B" else "#FFFFFF"),
+        )
+        views.setTextColor(
+            R.id.widget_title,
+            Color.parseColor(if (isDark) "#F8FAFC" else "#111827"),
+        )
+        views.setTextColor(
+            R.id.widget_subtitle,
+            Color.parseColor(if (isDark) "#94A3B8" else "#6B7280"),
+        )
 
         views.setViewVisibility(R.id.widget_header, if (showHeader) View.VISIBLE else View.GONE)
         if (showHeader) {
@@ -126,7 +141,7 @@ class SparkWidgetProvider : AppWidgetProvider() {
                 val (displayText, targetTab) = visibleItems[itemIndex]
                 val isMoreButton = needsMore && itemIndex == visibleItems.size - 1
                 val accent = if (isMoreButton) {
-                    Color.parseColor("#4B5563")
+                    Color.parseColor(if (isDark) "#CBD5E1" else "#4B5563")
                 } else {
                     parseColorSafe(targetTab?.color ?: "#3B82F6")
                 }
@@ -134,7 +149,7 @@ class SparkWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(slotIds.slot, View.VISIBLE)
                 views.setTextViewText(slotIds.btn, displayText)
                 views.setTextColor(slotIds.btn, accent)
-                views.setInt(slotIds.bg, "setColorFilter", softTint(accent))
+                views.setInt(slotIds.bg, "setColorFilter", softTint(accent, isDark))
                 views.setOnClickPendingIntent(
                     slotIds.slot,
                     createCapturePendingIntent(
@@ -156,8 +171,13 @@ class SparkWidgetProvider : AppWidgetProvider() {
         Color.parseColor("#3B82F6")
     }
 
-    private fun softTint(color: Int): Int =
-        Color.argb(28, Color.red(color), Color.green(color), Color.blue(color))
+    private fun softTint(color: Int, isDark: Boolean): Int =
+        Color.argb(
+            if (isDark) 48 else 28,
+            Color.red(color),
+            Color.green(color),
+            Color.blue(color),
+        )
 
     private fun createCapturePendingIntent(
         context: Context,

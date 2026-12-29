@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, radii } from '../../theme/tokens';
+import { useTheme } from '../../state/ThemeContext';
+import { radii } from '../../theme/tokens';
 import { AppText } from './AppText';
 
 export interface CheckboxProps {
@@ -17,6 +18,8 @@ export function Checkbox({
   onToggle,
   accessibilityLabel = 'Toggle item',
 }: CheckboxProps) {
+  const { colors } = useTheme();
+
   return (
     <Pressable
       onPress={onToggle}
@@ -24,7 +27,14 @@ export function Checkbox({
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       accessibilityLabel={accessibilityLabel}
-      style={[styles.box, checked && styles.checkedBox]}>
+      style={[
+        styles.box,
+        { borderColor: colors.border, backgroundColor: colors.surface },
+        checked && {
+          backgroundColor: colors.success,
+          borderColor: colors.success,
+        },
+      ]}>
       {checked ? (
         <View style={styles.markWrap}>
           <AppText variant="caption" color="inverse" style={styles.checkmark}>
@@ -42,14 +52,8 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: radii.sm,
     borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  checkedBox: {
-    backgroundColor: colors.success,
-    borderColor: colors.success,
   },
   markWrap: {
     alignItems: 'center',

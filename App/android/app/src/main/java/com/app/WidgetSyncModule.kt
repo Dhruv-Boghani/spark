@@ -26,7 +26,16 @@ class WidgetSyncModule(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun syncTabs(tabsJson: String) {
         WidgetStorage.saveTabsConfig(reactApplicationContext, tabsJson)
+        notifyWidgets()
+    }
 
+    @ReactMethod
+    fun syncTheme(themeMode: String) {
+        WidgetStorage.saveThemePreference(reactApplicationContext, themeMode)
+        notifyWidgets()
+    }
+
+    private fun notifyWidgets() {
         val manager = AppWidgetManager.getInstance(reactApplicationContext)
         val component = ComponentName(reactApplicationContext, SparkWidgetProvider::class.java)
         val ids = manager.getAppWidgetIds(component)
